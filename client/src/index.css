@@ -1,0 +1,70 @@
+/* Reset some margins/padding */
+body,
+html,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: white;
+  color: #eee;
+}
+
+/* Center the app horizontally */
+.app-container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 10px 40px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: black; /* black game screen background */
+  color: #eee; /* light text inside */
+  border-radius: 10px; /* optional, rounded corners */
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3); /* optional subtle shadow */
+  overflow: hidden;
+}
+
+/* Make main scrollable if content grows */
+main {
+  margin-top: 60px; /* height of topbar */
+  min-height: calc(100vh - 60px);
+}
+
+/* Fix the topbar at the top */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: 60px;
+  background-color: #222;
+  z-index: 1000;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 0 15px;
+  box-sizing: border-box;
+}
+
+.center {
+  text-align: center;
+}
+
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Responsive font sizes */
+@media (max-width: 400px) {
+  .game-button {
+    font-size: 14px;
+    padding: 6px 10px;
+  }
+  .stat-display {
+    font-size: 14px;
+  }
+}

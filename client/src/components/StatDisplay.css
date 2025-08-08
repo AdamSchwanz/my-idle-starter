@@ -1,0 +1,17 @@
+.stat-display {
+  display: flex;
+  align-items: center;
+  color: #fff;
+  font-weight: 600;
+  margin: 0 10px;
+  font-size: 16px;
+}
+
+.stat-display .icon {
+  margin-right: 6px;
+  font-size: 20px;
+}
+
+.stat-display .value {
+  margin-left: 2px;
+}

@@ -1,0 +1,113 @@
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  background-color: #222;
+  z-index: 1000;
+  padding: 8px 15px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column; /* stack rows vertically */
+  align-items: center;
+  color: white;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  user-select: none;
+  height: auto;
+}
+
+/* Stats row: horizontally centered with spacing */
+.stats-row {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+/* Buttons row: centered horizontally and vertically */
+.buttons-row {
+  display: flex;
+  justify-content: center; /* center horizontally */
+  align-items: center; /* center vertically */
+  gap: 20px;
+  width: 100%;
+  position: relative;
+  height: 50px;
+}
+
+.buttons-row button {
+  transition: transform 0.3s ease, border-color 0.3s ease,
+    background-color 0.3s ease;
+  font-size: 28px;
+  background: transparent;
+  border: 3px solid transparent; /* reserve space for focus */
+  border-radius: 6px;
+  cursor: pointer;
+  color: white;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none !important;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  box-shadow: none !important;
+}
+
+/* Remove Firefox blue inner focus ring */
+.buttons-row button::-moz-focus-inner {
+  border: 0;
+  padding: 0;
+}
+
+/* Zig-zag pattern: odd buttons down, even buttons up */
+.buttons-row button:nth-child(odd) {
+  transform: translateY(6px);
+}
+
+.buttons-row button:nth-child(even) {
+  transform: translateY(-6px);
+}
+
+/* Hover and active - remove native glow, add subtle background */
+.buttons-row button:hover,
+.buttons-row button:active {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: transparent;
+  background-color: rgba(255, 255, 255, 0.1); /* subtle hover background */
+  color: white;
+  transform: scale(1.1) translateY(0);
+  z-index: 10;
+}
+
+/* Keyboard focus - subtle white border */
+.buttons-row button:focus,
+.buttons-row button:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: rgba(255, 255, 255, 0.5);
+  background-color: transparent;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 400px) {
+  .buttons-row {
+    height: 40px;
+    gap: 15px;
+  }
+  .buttons-row button {
+    font-size: 24px;
+    width: 35px;
+    height: 35px;
+  }
+  .stats-row {
+    gap: 12px;
+  }
+}
